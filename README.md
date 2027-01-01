@@ -1,3 +1,3 @@
-# Gestion de projet
+# Le Jalonneur
 
 Application personnelle. Les fichiers sont chiffrés et ne s'ouvrent qu'avec un mot de passe.
