@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestion de projet</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<meta name="apple-mobile-web-app-title" content="Projets">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4c1d9e">
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="acces.css" id="acces-css">
+</head>
+<body>
+<main><img src="icone-192.png" alt=""><h1>Gestion de projet</h1>
+<form id="acces" hidden><input type="text" name="identifiant" value="gestion-projet" autocomplete="username" hidden>
+<label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required>
+<p role="alert" id="message"></p>
+<label class="ligne"><input type="checkbox" id="rester" checked>Rester connecté sur cet appareil</label>
+<button id="ouvrir">Ouvrir</button></form></main>
+<script src="acces.js"></script>
+</body>
+</html>

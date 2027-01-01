@@ -1,0 +1,9 @@
+// Garde l'application entière sur l'appareil. VERSION et FICHIERS sont remplis par build.mjs.
+const V = 'gestion-projet-ed0ef5df8a', FICHIERS = ["./","fonts/familjen-latin-ext.woff2","fonts/familjen-latin.woff2","fonts/instrument-latin-ext.woff2","fonts/instrument-latin.woff2","icone-180.png","icone-192.png","icone-512.png","manifest.webmanifest","polices.css","acces.js","acces.css","application.json"];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('gestion-projet-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(caches.open(V).then((c) => c.match(e.request.mode === 'navigate' ? './' : e.request, { ignoreSearch: true })).then((r) => r || fetch(e.request)));
+});
