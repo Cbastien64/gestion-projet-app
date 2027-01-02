@@ -1,5 +1,5 @@
 // Garde l'application entière sur l'appareil. VERSION et FICHIERS sont remplis par build.mjs.
-const V = 'gestion-projet-1ecb958800', FICHIERS = ["./","fonts/familjen-latin-ext.woff2","fonts/familjen-latin.woff2","fonts/instrument-latin-ext.woff2","fonts/instrument-latin.woff2","icone-180.png","icone-192.png","icone-512.png","manifest.webmanifest","polices.css","acces.js","acces.css","application.json"];
+const V = 'gestion-projet-a6a3dbe85e', FICHIERS = ["./","fonts/familjen-latin-ext.woff2","fonts/familjen-latin.woff2","fonts/instrument-latin-ext.woff2","fonts/instrument-latin.woff2","icone-180.png","icone-192.png","icone-512.png","manifest.webmanifest","polices.css","acces.js","acces.css","application.json"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('gestion-projet-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
